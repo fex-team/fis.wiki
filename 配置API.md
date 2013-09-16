@@ -405,7 +405,7 @@ fis.config.init({
                     //前面规则未匹配到的其他文件
                     reg : /.*/,
                     //编译的时候不要产出了
-                    release : false;
+                    release : false
                 }
             ]
         }
