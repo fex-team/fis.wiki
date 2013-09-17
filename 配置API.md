@@ -74,7 +74,7 @@ fis.config.init({
 
 ### project.exclude
 
-* 解释：设置项目源码文件exclude过滤器。它与 [roadmap.path](https://github.com/fis-dev/fis/wiki/配置API#roadmappath) 中release为false的文件设置有相同的功能，只是这里是全局配置。
+* 解释：设置项目源码文件exclude过滤器。如果同时设置了 [project.include](https://github.com/fis-dev/fis/wiki/%E9%85%8D%E7%BD%AEAPI#projectinclude) 和 ``project.exclude`` 则表示在include所命中的文件中排除掉某些文件。
 * 值类型：string|RegExp
 * 默认值：无
 * 用法：在项目的fis-conf.js里可以修改为
