@@ -60,6 +60,30 @@ fis.config.init({
     });
     ```
 
+### project.include
+
+* 解释：设置项目源码文件include过滤器。只有命中include的文件才被视为源码，其他文件则忽略。
+* 值类型：string|RegExp
+* 默认值：无
+* 用法：在项目的fis-conf.js里可以修改为
+    ```javascript
+    fis.config.merge({
+        project : { include : 'src/**' }
+    });
+    ```
+
+### project.exclude
+
+* 解释：设置项目源码文件exclude过滤器。它与 [roadmap.path](https://github.com/fis-dev/fis/wiki/配置API#roadmappath) 中release为false的文件设置有相同的功能，只是这里是全局配置。
+* 值类型：string|RegExp
+* 默认值：无
+* 用法：在项目的fis-conf.js里可以修改为
+    ```javascript
+    fis.config.merge({
+        project : { exclude : /^\/_build\//i }
+    });
+    ```
+
 ### project.fileType.text
 
 * 解释：追加文本文件后缀列表。
