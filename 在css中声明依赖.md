@@ -16,7 +16,7 @@
         "demo.css" : {
             "uri" : "/static/css/demo_7defa41.css",
             "type" : "css",
-            "deps" : [ "rest.css" ]
+            "deps" : [ "reset.css" ]
         },
         ...
     },
