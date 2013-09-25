@@ -33,6 +33,7 @@
 * 系统配置
     * [project.charset](https://github.com/fis-dev/fis/wiki/配置API#projectcharset)
     * [project.md5Length](https://github.com/fis-dev/fis/wiki/配置API#projectmd5length)
+    * [project.md5Connector](https://github.com/fis-dev/fis/wiki/配置API#projectmd5connector)
     * [project.include](https://github.com/fis-dev/fis/wiki/配置API#projectinclude)
     * [project.exclude](https://github.com/fis-dev/fis/wiki/配置API#projectexclude)
     * [project.fileType.text](https://github.com/fis-dev/fis/wiki/配置API#projectfiletypetext)
