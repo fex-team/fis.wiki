@@ -60,6 +60,18 @@ fis.config.init({
     });
     ```
 
+### project.md5Connector
+
+* 解释：设置md5与文件的连字符。
+* 值类型：string
+* 默认值：'_'
+* 用法：在项目的fis-conf.js里可以修改为
+    ```javascript
+    fis.config.merge({
+        project : { md5Connector : '.' }
+    });
+    ```
+
 ### project.include
 
 * 解释：设置项目源码文件include过滤器。只有命中include的文件才被视为源码，其他文件则忽略。
