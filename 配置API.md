@@ -374,6 +374,7 @@ fis.config.init({
     * ``reg``：用于匹配文件路径的正则(RegExp)或通配(String)。文件路径是相对项目根目录的路径，以 ``/`` 开头。
     * ``release``：设置文件的产出路径。默认是文件相对项目根目录的路径，以 ``/`` 开头。该值可以设置为 ``false`` ，表示为不产出（unreleasable）文件。
     * ``url``：指定文件的资源定位路径，以 ``/`` 开头。默认是 ``release`` 的值，url可以与发布路径 ``release`` 不一致。
+    * ``query``：指定文件的资源定位路径之后的query，比如'?t=123124132'。
     * ``id``：指定文件的资源id。默认是 ``namespace`` + ``subpath`` 的值。
     * ``charset``：指定文本文件的输出编码。默认是 ``utf8``，可以制定为 ``gbk`` 或 ``gb2312``等。
     * ``isHtmlLike``：指定对文件进行html相关的 [语言能力扩展](https://github.com/fis-dev/fis/wiki/%E4%B8%89%E7%A7%8D%E8%AF%AD%E8%A8%80%E8%83%BD%E5%8A%9B)
