@@ -20,7 +20,7 @@
 
         ```css
         .style {
-            background: url('images/logo.gif?__inline');
+            background: url(images/logo.gif?__inline);
         }
         ```
 
@@ -28,6 +28,6 @@
 
         ```css
         .style {
-            background: url('data:image/gif;base64,R0lGODlhDgGBALMAAGBn6eYxLvvy9PnKyfO...Jzna6853wjKc850nPeoYgAgA7);
+            background: url(data:image/gif;base64,R0lGODlhDgGBALMAAGBn6eYxLvvy9PnKyfO...Jzna6853wjKc850nPeoYgAgA7);
         }
         ```
