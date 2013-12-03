@@ -29,7 +29,7 @@ fis.config.set(key, value);
 fis.config.merge({...});
 ```
 
-由于fis自动化工具采用nodejs作为平台，因此其配置文件也是js书写的。fis变量是全局注册，config属性是fis系统的配置对象实例，merge方法用以合并配置数据。
+由于fis自动化工具采用nodejs作为平台，因此其配置文件也是js书写的。fis变量是全局注册，config属性是fis系统的配置对象实例，merge或set方法用以合并配置数据。
 
 ### 内置的默认配置
 
