@@ -450,6 +450,81 @@ fis.config.init({
     });
     ```
 
+## 内置插件参数配置
+
+### settings.postprocessor.jswrapper
+
+* 解释：用于自动包装js代码的插件。
+* 值类型：``Object``
+* 默认值：无
+* 选项：
+    * ``type``：包装方式。可选值目前只有 'amd'，amd包装结构请参考 [这里](https://github.com/fis-dev/fis-postprocessor-jswrapper/blob/master/index.js#L16)，非amd包装结构参考 [这里](https://github.com/fis-dev/fis-postprocessor-jswrapper/blob/master/index.js#L20)
+    * "template"：使用模板来定义包装结构，对template属性的设置优先级高于type属性。
+    * ``wrapAll``：是否包装所有js文件。默认是false，只对标记为 ``isMod`` 的文件进行包装
+* 用法：
+    ```javascript
+    fis.config.set('settings.postprocessor.jswrapper.template', 'try{ ${content} }catch(e){e.message+="${id}";throw e;}');
+    ```
+    
+    或者
+    ```javascript
+    fis.config.merge({
+        settings : {
+            postprocessor : {
+                jswrapper : {
+                    template : 'try{ ${content} }catch(e){ e.message += "${id}"; throw e; }'
+                }
+            }
+        }
+    });
+    ```
+
+### settings.optimizer.uglify-js
+
+* 解释：uglify-js压缩工具配置。fis-optimizer-uglify-js 插件内置了 [uglify-js](https://github.com/mishoo/UglifyJS2) 包，并调用了它的 [minify](https://github.com/mishoo/UglifyJS2/blob/master/tools/node.js#L52) 接口，把配置选项直接传递过去。因此，fis的配置完全等价于uglify-js的minify函数所需的配置
+* 值类型：``Object``
+* 默认值：无
+* 选项：
+    * ``mangle``：混淆控制，参看uglify-js文档 [mangle](http://lisperator.net/uglifyjs/mangle) 部分
+    * ``output``：输出控制，参看uglify-js文档 [codegen](http://lisperator.net/uglifyjs/codegen) 部分
+    * ``compress``：优化选项，参看uglify-js文档 [compress](http://lisperator.net/uglifyjs/compress) 部分
+* 用法：
+    ```javascript
+    //配置字符串全部转换为ascii字符
+    fis.config.set('settings.optimizer.uglify-js.output.ascii_only', true);
+    ```
+    
+    或者
+    ```javascript
+    //配置字符串全部转换为ascii字符
+    fis.config.merge({
+        settings : {
+            optimizer : {
+                'uglify-js' : {
+                    output : {
+                        ascii_only : true
+                    }
+                }
+            }
+        }
+    });
+    ```
+
+### settings.optimizer.clean-css
+
+* 解释：clean-css压缩工具配置。
+* 值类型：``Object``
+* 默认值：无
+* 选项：
+* 用法：
+    ```javascript
+    //TODO
+    ```
+
+### settings.optimizer.png-compressor
+
+### settings.spriter.csssprites
+
 ## 目录规范与域名配置
 
 ### roadmap.path
