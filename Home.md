@@ -173,7 +173,7 @@ fis.config.init({
     });
     ```
 
-## 插件调用配置
+## 插件配置
 
 > fis系统有非常灵活的插件扩展能力，详细内容请参看 [运行原理](https://github.com/fis-dev/fis/wiki/运行原理)，[插件调用机制](https://github.com/fis-dev/fis/wiki/插件调用机制)，[插件扩展点列表](https://github.com/fis-dev/fis/wiki/插件扩展点列表)等文档。
 >
