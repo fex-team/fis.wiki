@@ -20,13 +20,13 @@
 在项目目录下新建一个 **fis-conf.js** 文件，我们可以对fis的编译系统做各种定制化配置。配置fis系统的接口是：
 
 ```javascript
-fis.config.merge({...});
+fis.config.set(key, value);
 ```
 
 或者
 
 ```javascript
-fis.config.set(key, value);
+fis.config.merge({...});
 ```
 
 由于fis自动化工具采用nodejs作为平台，因此其配置文件也是js书写的。fis变量是全局注册，config属性是fis系统的配置对象实例，merge方法用以合并配置数据。
