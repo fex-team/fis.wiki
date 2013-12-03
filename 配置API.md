@@ -33,7 +33,7 @@ fis.config.set(key, value);
 
 ### 内置的默认配置
 
-由于fis系统是完全插件化的，因此fis.config对象会有一些内置配置用以为用户提供零配置下的基本功能，所以配置文件中使用fis.config.merge方法来追加用户配置。而内部初始化的配置数是：
+由于fis系统是完全插件化的，因此fis.config对象会有一些内置配置用以为用户提供零配置下的基本功能，所以配置文件中使用``fis.config.merge`` 或者 ``fis.config.set`` 接口来追加用户配置。而内部初始化的配置数是：
 
 ```javascript
 fis.config.init({
@@ -47,7 +47,7 @@ fis.config.init({
 ### project.charset
 
 * 解释：指定项目编译后产出文件的编码。
-* 值类型：string
+* 值类型：``string``
 * 默认值：'utf8'
 * 用法：在项目的fis-conf.js里可以覆盖为
     ```javascript
@@ -64,7 +64,7 @@ fis.config.init({
 ### project.md5Length
 
 * 解释：文件MD5戳长度。
-* 值类型：number
+* 值类型：``number``
 * 默认值：7
 * 用法：在项目的fis-conf.js里可以修改为
     ```javascript
@@ -81,7 +81,7 @@ fis.config.init({
 ### project.md5Connector
 
 * 解释：设置md5与文件的连字符。
-* 值类型：string
+* 值类型：``string``
 * 默认值：'_'
 * 用法：在项目的fis-conf.js里可以修改为
     ```javascript
@@ -93,7 +93,7 @@ fis.config.init({
 ### project.include
 
 * 解释：设置项目源码文件include过滤器。只有命中include的文件才被视为源码，其他文件则忽略。
-* 值类型：string|RegExp
+* 值类型：``string`` | ``RegExp``
 * 默认值：无
 * 用法：在项目的fis-conf.js里可以修改为
     ```javascript
@@ -105,7 +105,7 @@ fis.config.init({
 ### project.exclude
 
 * 解释：设置项目源码文件exclude过滤器。如果同时设置了 [project.include](https://github.com/fis-dev/fis/wiki/%E9%85%8D%E7%BD%AEAPI#projectinclude) 和 ``project.exclude`` 则表示在include所命中的文件中排除掉某些文件。
-* 值类型：string|RegExp
+* 值类型：``string`` | ``RegExp``
 * 默认值：无
 * 用法：在项目的fis-conf.js里可以修改为
     ```javascript
@@ -117,7 +117,7 @@ fis.config.init({
 ### project.fileType.text
 
 * 解释：追加文本文件后缀列表。
-* 值类型：Array | string
+* 值类型：``Array`` | ``string``
 * 默认值：无
 * 说明：fis系统在编译时会对文本文件和图片类二进制文件做不同的处理，文件分类依据是后缀名。虽然内部已列出一些常见的文本文件后缀，但难保用户有其他的后缀文件，内部已列入文本文件后缀的列表为： [ **'css', 'tpl', 'js', 'php', 'txt', 'json', 'xml', 'htm', 'text', 'xhtml', 'html', 'md', 'conf', 'po', 'config', 'tmpl', 'coffee', 'less', 'sass', 'jsp', 'scss', 'manifest', 'bak', 'asp', 'tmp'** ]，用户配置会 **追加**，而非覆盖内部后缀列表。
 * 用法：编辑项目的fis-conf.js配置文件
@@ -134,7 +134,7 @@ fis.config.init({
 ### project.fileType.image
 
 * 解释：追加图片类二进制文件后缀列表。
-* 值类型：Array | string
+* 值类型：``Array`` | ``string``
 * 默认值：无
 * 说明：fis系统在编译时会对文本文件和图片类二进制文件做不同的处理，文件分类依据是后缀名。虽然内部已列出一些常见的图片类二进制文件后缀，但难保用户有其他的后缀文件，内部已列入文本文件后缀的列表为： [ **'svg', 'tif', 'tiff', 'wbmp', 'png', 'bmp', 'fax', 'gif', 'ico', 'jfif', 'jpe', 'jpeg', 'jpg', 'woff', 'cur'** ]，用户配置会 **追加**，而非覆盖内部后缀列表。
 * 用法：编辑项目的fis-conf.js配置文件
@@ -157,7 +157,7 @@ fis.config.init({
 ### modules.parser
 
 * 解释：配置编译器插件，可以根据 **文件后缀** 将某种语言编译成标准的js、css、html语言。
-* 值类型：Object
+* 值类型：``Object``
 * 默认值：无
 * 说明：fis对文件进行编译时，首先进入的是parser阶段，该阶段的定义是： **将非标准语言编译成标准的html、js、css语言**。例如我们可以利用这个阶段的处理把coffee、前端模板文件编译成js，less、sass、compass编译成css。在该阶段配置的插件，实际调用的是 **fis-parser-xxx**，这是fis [parser插件命名规范](https://github.com/fis-dev/fis/wiki/插件扩展点列表#parser) 所约束的。parser插件通常不会内置，如需要相关插件，可以使用npm安装，具体说明请参考文档 [插件调用机制](https://github.com/fis-dev/fis/wiki/插件调用机制)。由于parser的主要职责是统一标准语言，因此它经常会和 **roadmap.ext** 配置配合使用，用于标记某个后缀的文件在parser阶段之后当做某种标准语言进行处理。
 * 用法：
@@ -194,7 +194,7 @@ fis.config.init({
 ### modules.preprocessor
 
 * 解释：配置 标准化预处理器插件，可以根据 **文件后缀** 对文件进行预处理。
-* 值类型：Object
+* 值类型：``Object``
 * 默认值：无
 * 说明：标准化预处理的下一个阶段就是标准化处理阶段，标准化处理阶段主要责任是 [扩展三种语言能力](https://github.com/fis-dev/fis/wiki/三种语言能力)，因此preprocessor插件可以在标准化处理之前对内容进行某些修改，比如 [fis-preprocessor-image-set](https://github.com/fouber/fis-preprocessor-image-set) 插件，用于实现对retina屏的css的image-set属性支持。
 * 用法：
@@ -213,7 +213,7 @@ fis.config.init({
 ### modules.postprocessor
 
 * 解释：在fis对js、css和类html文件进行语言能力扩展之后调用的插件配置，可以根据 **文件后缀** 对文件进行后处理。该阶段的插件可以获取文件对象的完整requires信息。
-* 值类型：Object
+* 值类型：``Object``
 * 默认值：
     ```javascript
     { js : 'jswrapper' }
@@ -224,7 +224,7 @@ fis.config.init({
 ### modules.lint
 
 * 解释：单文件编译过程中的代码检查插件。
-* 值类型：Object
+* 值类型：``Object``
 * 默认值：无
 * 说明：fis支持在文件进行编译的过程中进行代码检查，这类插件 **不会对文件内容做任何修改**。fis模块内置没有安装任何校验插件，用户如果需要，可以自行开发，并发布到npm上。
 * 用法：
@@ -243,7 +243,7 @@ fis.config.init({
 ### modules.test
 
 * 解释：单文件编译过程中的自动测试插件。
-* 值类型：Object
+* 值类型：``Object``
 * 默认值：无
 * 说明：fis支持在文件进行编译的过程中进行自动化测试，这类插件 **不会对文件内容做任何修改**。fis模块没有内置任何测试插件，用户如果需要，可以自行开发，并发布到npm上。
 * 用法：
@@ -262,7 +262,7 @@ fis.config.init({
 ### modules.optimizer
 
 * 解释：单文件编译过程中的最后阶段，对文件进行优化。
-* 值类型：Object
+* 值类型：``Object``
 * 默认值：
     ```javascript
     {
@@ -289,7 +289,7 @@ fis.config.init({
 ### modules.prepackager
 
 * 解释：打包预处理插件。
-* 值类型：Array | string
+* 值类型：``Array`` | ``string``
 * 默认值：无
 * 说明：在fis打包操作前调用的插件， **不管调用fis release命令时是否使用 --pack 参数，该插件均会被调用**。
 * 用法：
@@ -306,7 +306,7 @@ fis.config.init({
 ### modules.packager
 
 * 解释：打包处理插件。
-* 值类型：Array | string
+* 值类型：``Array`` | ``string``
 * 默认值：fis内置打包流程，生成 **map.json** 文件
 * 说明：调用fis release命令时，添加 **--pack** 参数，该插件才会被调用。
 * 用法：
@@ -322,7 +322,7 @@ fis.config.init({
 
 ### modules.spriter
 * 解释：打包后处理csssprite的插件。
-* 值类型：Array | string
+* 值类型：``Array`` | ``string``
 * 默认值：无
 * 说明：调用fis release命令时，添加 **--pack** 参数，该插件才会被调用。
 * 用法：
@@ -339,7 +339,7 @@ fis.config.init({
 ### modules.postpackager
 
 * 解释：打包后处理插件。
-* 值类型：Array | string
+* 值类型：``Array`` | ``string``
 * 默认值：无
 * 说明：在fis打包操作后调用的插件， **不管调用fis release命令时是否使用 --pack 参数，该插件均会被调用**。
 * 用法：
@@ -356,7 +356,7 @@ fis.config.init({
 ### settings
 
 * 解释：插件的配置数据节点。
-* 值类型：object
+* 值类型：``Object``
 * 默认值：无
 * 说明：插件要工作，偶尔也需要配置数据，比如fis内置的[fis-optimizer-uglify-js](https://github.com/fis-dev/fis-optimizer-uglify-js/blob/master/index.js#L12)、[fis-optimizer-clean-css](https://github.com/fis-dev/fis-optimizer-clean-css/blob/master/index.js#L11)、[fis-optimizer-html-minifier](https://github.com/fis-dev/fis-optimizer-html-minifier/blob/master/index.js#L11)插件，它们的配置都是fis直接传递的，具体细节可以查看相应源码。配置节点具有很强的规律性，请参考下面的例子，小编就不一一枚举了。
 * 用法：
@@ -385,7 +385,7 @@ fis.config.init({
 ### roadmap.path
 
 * 解释：定制项目文件属性，包括但不限于 **产出路径，访问url，资源id，默认依赖，文件类型**。
-* 值类型：Array
+* 值类型：``Array``
 * 默认值：无
 * 说明：roadmap.path配置是fis编译系中非常核心的机制，使用它可以控制文件编译后发布的路径或访问的url、操纵文件属性、为fis产出的资源表添加扩展信息，它的 [实现原理](https://github.com/fouber/fis-kernel/blob/master/lib/uri.js#L45-L67) 也很简单：当fis创建一个内部的 [file对象](https://github.com/fouber/fis-kernel/blob/master/lib/file.js#L130) 时，会利用roadmap.path来匹配文件路径，如果命中，则将当前规则下的属性及其值赋给file对象，从而影响file对象的相关信息(发布路径、访问url、资源表属性等)。roadmap.path是fis系统中资源定位的核心能力，具有非常重要的意义。由于fis自动化工具接管了js、css和类html语言的 **资源定位能力**，因此，用户在开发时只需使用相对路径对资源进行引用，fis编译时会根据roadmap.path的配置调整引用内容，并将代码产出到配置指定的位置，一切都配合的非常完美！
 * 支持的配置项：
@@ -470,7 +470,7 @@ fis.config.init({
 ### roadmap.ext
 
 * 解释：指定后缀名与标准化语言的映射关系。
-* 值类型：Array
+* 值类型：``Array``
 * 默认值：无
 * 说明：fis允许在前端开发中使用less、coffee、utc等非标准语言，并能利用插件将它们编译成标准的js、css语言。这个过程是由modules.parser配置的插件处理的。编译之后，less会变成css文件，那么，后续对于css的处理应该同样可以适用于less的生成文件，因此，这个时候需要通过配置告诉fis，less文件会编译为css文件，并在后续的处理过程中当做css文件对待。
 * 用法：
@@ -496,7 +496,7 @@ fis.config.init({
 ### roadmap.domain
 
 * 解释：设置静态资源的域名前缀。
-* 值类型：Object | string
+* 值类型：``Object`` | ``string``
 * 默认值：无
 * 说明：fis扩展了html、js、css的[三种语言能力](https://github.com/fis-dev/fis/wiki/三种语言能力)，并支持对资源的定位，定位包括 **开发路径与发布路径的映射关系** 以及 **静态资源服务器域名设置**。roadmap.domain节点就是用于控制该能力的配置。
 * 注意：domain的值如果不是特殊需要，请 **不要以"/"结尾**。
@@ -531,7 +531,7 @@ fis.config.init({
 ### roadmap.domain.image
 
 * 解释：设置图片资源的域名前缀。
-* 值类型：Array | string
+* 值类型：``Array`` | ``string``
 * 默认值：无
 * 说明：由于使用配置roadmap.domain.ext方式来配置图片资源太麻烦，fis提供了image字段，对于符合 [project.fileType.image](https://github.com/fis-dev/fis/wiki/%E9%85%8D%E7%BD%AEAPI#projectfiletypeimage) 规则的文件，设置相应domain配置。
 * 用法：
@@ -556,7 +556,7 @@ fis.config.init({
 
 ### deploy
 * 解释：设置项目的发布方式。
-* 值类型：Object
+* 值类型：``Object``
 * 默认值：无
 * 说明：当使用 fis release 命令时，参数 **--dest &lt;name&gt;** 可以指定项目发布配置。deploy配置是一个key-value的object对象，--dest参数的值如果与配置的key相同，则执行该配置的部署设置。fis支持使用post请求向http服务器发送文件，服务器端可以使用php、java等后端逻辑进行接收，[fis-command-release](https://github.com/fis-dev/fis-command-release)插件中提供了一个这样的 [php版示例](https://github.com/fis-dev/fis-command-release/blob/master/tools/receiver.php)，用户可以直接部署此文件于接收端服务器上。
 * 用法：
@@ -598,7 +598,7 @@ fis.config.init({
 
 ### pack
 * 解释：配置要打包合并的文件。
-* 值类型：Object
+* 值类型：``Object``
 * 默认值：无
 * 说明：fis内置的 [打包策略](https://github.com/fis-dev/fis/wiki/运行原理#----1) 与传统的打包概念不同，fis的打包实际上是在建立一个资源表，并将其描述并产出为一份map.json文件，用户应该围绕着这份描述文件来设计前后端运行框架，从而实现运行时判断打包输出策略的架构。
 * 用法：
