@@ -19,7 +19,15 @@
 
 在项目目录下新建一个 **fis-conf.js** 文件，我们可以对fis的编译系统做各种定制化配置。配置fis系统的接口是：
 
-    fis.config.merge({...});
+```javascript
+fis.config.merge({...});
+```
+
+或者
+
+```javascript
+fis.config.set(key, value);
+```
 
 由于fis自动化工具采用nodejs作为平台，因此其配置文件也是js书写的。fis变量是全局注册，config属性是fis系统的配置对象实例，merge方法用以合并配置数据。
 
@@ -43,6 +51,11 @@ fis.config.init({
 * 默认值：'utf8'
 * 用法：在项目的fis-conf.js里可以覆盖为
     ```javascript
+    fis.config.set('project.charset', 'gbk');
+    ```
+    
+    或者
+    ```javascript
     fis.config.merge({
         project : { charset : 'gbk' }
     });
@@ -54,6 +67,11 @@ fis.config.init({
 * 值类型：number
 * 默认值：7
 * 用法：在项目的fis-conf.js里可以修改为
+    ```javascript
+    fis.config.set('project.md5Length', 8);
+    ```
+
+    或者
     ```javascript
     fis.config.merge({
         project : { md5Length : 8 }
