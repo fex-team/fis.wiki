@@ -470,7 +470,7 @@ fis.config.init({
 ### roadmap.ext
 
 * 解释：指定后缀名与标准化语言的映射关系。
-* 值类型：``Array``
+* 值类型：``Object``
 * 默认值：无
 * 说明：fis允许在前端开发中使用less、coffee、utc等非标准语言，并能利用插件将它们编译成标准的js、css语言。这个过程是由modules.parser配置的插件处理的。编译之后，less会变成css文件，那么，后续对于css的处理应该同样可以适用于less的生成文件，因此，这个时候需要通过配置告诉fis，less文件会编译为css文件，并在后续的处理过程中当做css文件对待。
 * 用法：
