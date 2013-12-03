@@ -85,6 +85,11 @@ fis.config.init({
 * 默认值：'_'
 * 用法：在项目的fis-conf.js里可以修改为
     ```javascript
+    fis.config.set('project.md5Connector ', '.');
+    ```
+
+    或者
+    ```javascript
     fis.config.merge({
         project : { md5Connector : '.' }
     });
@@ -96,6 +101,11 @@ fis.config.init({
 * 值类型：``string`` | ``RegExp``
 * 默认值：无
 * 用法：在项目的fis-conf.js里可以修改为
+    ```javascript
+    fis.config.set('project.include', 'src/**');
+    ```
+
+    或者
     ```javascript
     fis.config.merge({
         project : { include : 'src/**' }
@@ -109,6 +119,11 @@ fis.config.init({
 * 默认值：无
 * 用法：在项目的fis-conf.js里可以修改为
     ```javascript
+    fis.config.set('project.exclude', /^\/_build\//i);
+    ```
+
+    或者
+    ```javascript
     fis.config.merge({
         project : { exclude : /^\/_build\//i }
     });
@@ -121,6 +136,11 @@ fis.config.init({
 * 默认值：无
 * 说明：fis系统在编译时会对文本文件和图片类二进制文件做不同的处理，文件分类依据是后缀名。虽然内部已列出一些常见的文本文件后缀，但难保用户有其他的后缀文件，内部已列入文本文件后缀的列表为： [ **'css', 'tpl', 'js', 'php', 'txt', 'json', 'xml', 'htm', 'text', 'xhtml', 'html', 'md', 'conf', 'po', 'config', 'tmpl', 'coffee', 'less', 'sass', 'jsp', 'scss', 'manifest', 'bak', 'asp', 'tmp'** ]，用户配置会 **追加**，而非覆盖内部后缀列表。
 * 用法：编辑项目的fis-conf.js配置文件
+    ```javascript
+    fis.config.set('project.fileType.text', 'tpl, js, css');
+    ```
+
+    或者
     ```javascript
     fis.config.merge({
         project : {
@@ -138,6 +158,11 @@ fis.config.init({
 * 默认值：无
 * 说明：fis系统在编译时会对文本文件和图片类二进制文件做不同的处理，文件分类依据是后缀名。虽然内部已列出一些常见的图片类二进制文件后缀，但难保用户有其他的后缀文件，内部已列入文本文件后缀的列表为： [ **'svg', 'tif', 'tiff', 'wbmp', 'png', 'bmp', 'fax', 'gif', 'ico', 'jfif', 'jpe', 'jpeg', 'jpg', 'woff', 'cur'** ]，用户配置会 **追加**，而非覆盖内部后缀列表。
 * 用法：编辑项目的fis-conf.js配置文件
+    ```javascript
+    fis.config.set('project.fileType.image', 'swf, cur, ico');
+    ```
+
+    或者
     ```javascript
     fis.config.merge({
         project : {
@@ -199,6 +224,11 @@ fis.config.init({
 * 说明：标准化预处理的下一个阶段就是标准化处理阶段，标准化处理阶段主要责任是 [扩展三种语言能力](https://github.com/fis-dev/fis/wiki/三种语言能力)，因此preprocessor插件可以在标准化处理之前对内容进行某些修改，比如 [fis-preprocessor-image-set](https://github.com/fouber/fis-preprocessor-image-set) 插件，用于实现对retina屏的css的image-set属性支持。
 * 用法：
     ```javascript
+    fis.config.set('modules.preprocessor.css', 'image-set');
+    ```
+
+    或者
+    ```javascript
     //fis-conf.js
     fis.config.merge({
         modules : {
@@ -229,6 +259,11 @@ fis.config.init({
 * 说明：fis支持在文件进行编译的过程中进行代码检查，这类插件 **不会对文件内容做任何修改**。fis模块内置没有安装任何校验插件，用户如果需要，可以自行开发，并发布到npm上。
 * 用法：
     ```javascript
+    fis.config.set('modules.lint.js', 'jshint');
+    ```
+
+    或者
+    ```javascript
     //fis-conf.js
     fis.config.merge({
         modules : {
@@ -247,6 +282,11 @@ fis.config.init({
 * 默认值：无
 * 说明：fis支持在文件进行编译的过程中进行自动化测试，这类插件 **不会对文件内容做任何修改**。fis模块没有内置任何测试插件，用户如果需要，可以自行开发，并发布到npm上。
 * 用法：
+    ```javascript
+    fis.config.set('modules.test.js', 'phantomjs');
+    ```
+
+    或者
     ```javascript
     //fis-conf.js
     fis.config.merge({
@@ -268,12 +308,16 @@ fis.config.init({
     {
         js : 'uglify-js',
         css : 'clean-css',
-        htm : 'html-minifier',
-        html : 'html-minifier'
+        png : 'png-compressor'
     }
     ```
 * 说明：单文件编译的最后阶段，可以对代码进行优化，通常是压缩、xss修复等工作，fis内置了3个压缩插件： [fis-optimizer-uglify-js](https://github.com/fis-dev/fis-optimizer-uglify-js)、[fis-optimizer-clean-css](https://github.com/fis-dev/fis-optimizer-clean-css)、[fis-optimizer-html-minifier](https://github.com/fis-dev/fis-optimizer-html-minifier)。
 * 用法：
+    ```javascript
+    fis.config.set('modules.optimizer.js', 'uglify-js');
+    ```
+
+    或者
     ```javascript
     //fis-conf.js
     fis.config.merge({
@@ -294,6 +338,11 @@ fis.config.init({
 * 说明：在fis打包操作前调用的插件， **不管调用fis release命令时是否使用 --pack 参数，该插件均会被调用**。
 * 用法：
     ```javascript
+    fis.config.set('modules.prepackager', 'oo, xx');
+    ```
+
+    或者
+    ```javascript
     //fis-conf.js
     fis.config.merge({
         modules : {
@@ -307,9 +356,14 @@ fis.config.init({
 
 * 解释：打包处理插件。
 * 值类型：``Array`` | ``string``
-* 默认值：fis内置打包流程，生成 **map.json** 文件
+* 默认值：'map', fis内置了打包插件 ``fis-packager-map``，生成 **map.json** 文件
 * 说明：调用fis release命令时，添加 **--pack** 参数，该插件才会被调用。
 * 用法：
+    ```javascript
+    fis.config.set('modules.packager', 'your_packager');
+    ```
+
+    或者
     ```javascript
     //fis-conf.js
     fis.config.merge({
@@ -323,9 +377,14 @@ fis.config.init({
 ### modules.spriter
 * 解释：打包后处理csssprite的插件。
 * 值类型：``Array`` | ``string``
-* 默认值：无
+* 默认值：'csssprites'，fis内置了spriter插件 ``fis-spriter-csssprites``，支持自动css打包
 * 说明：调用fis release命令时，添加 **--pack** 参数，该插件才会被调用。
 * 用法：
+    ```javascript
+    fis.config.set('modules.spriter', 'your_spriter');
+    ```
+
+    或者
     ```javascript
     //fis-conf.js
     fis.config.merge({
@@ -344,6 +403,11 @@ fis.config.init({
 * 说明：在fis打包操作后调用的插件， **不管调用fis release命令时是否使用 --pack 参数，该插件均会被调用**。
 * 用法：
     ```javascript
+    fis.config.set('modules.postpackager', 'your_postpackager');
+    ```
+
+    或者
+    ```javascript
     //fis-conf.js
     fis.config.merge({
         modules : {
@@ -360,6 +424,12 @@ fis.config.init({
 * 默认值：无
 * 说明：插件要工作，偶尔也需要配置数据，比如fis内置的[fis-optimizer-uglify-js](https://github.com/fis-dev/fis-optimizer-uglify-js/blob/master/index.js#L12)、[fis-optimizer-clean-css](https://github.com/fis-dev/fis-optimizer-clean-css/blob/master/index.js#L11)、[fis-optimizer-html-minifier](https://github.com/fis-dev/fis-optimizer-html-minifier/blob/master/index.js#L11)插件，它们的配置都是fis直接传递的，具体细节可以查看相应源码。配置节点具有很强的规律性，请参考下面的例子，小编就不一一枚举了。
 * 用法：
+    ```javascript
+    fis.config.set('settings.optimizer.uglify-js.output.max_line_len', 500);
+    fis.config.set('settings.optimizer.clean-css.keepBreaks', true);
+    ```
+
+    或者
     ```javascript
     //fis-conf.js
     fis.config.merge({
