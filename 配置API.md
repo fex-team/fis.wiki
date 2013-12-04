@@ -454,6 +454,7 @@ fis.config.init({
 
 ### settings.postprocessor.jswrapper
 
+* 项目：https://github.com/fis-dev/fis-postprocessor-jswrapper
 * 解释：用于自动包装js代码的插件。
 * 值类型：``Object``
 * 默认值：无
@@ -481,13 +482,14 @@ fis.config.init({
 
 ### settings.optimizer.uglify-js
 
-* 解释：uglify-js压缩工具配置。fis-optimizer-uglify-js 插件内置了 [uglify-js](https://github.com/mishoo/UglifyJS2) 包，并调用了它的 [minify](https://github.com/mishoo/UglifyJS2/blob/master/tools/node.js#L52) 接口，把配置选项直接传递过去。因此，fis的配置完全等价于uglify-js的minify函数所需的配置
+* 项目：https://github.com/fis-dev/fis-optimizer-uglify-js
+* 解释：uglify-js压缩器配置。fis-optimizer-uglify-js 插件内置了 [uglify-js](https://github.com/mishoo/UglifyJS2) 包，并调用了它的 [minify](https://github.com/mishoo/UglifyJS2/blob/master/tools/node.js#L52) 接口，把配置选项直接传递过去。因此，fis的配置完全等价于uglify-js的minify函数所需的配置
 * 值类型：``Object``
 * 默认值：无
 * 选项：
     * ``mangle``：混淆控制，参看uglify-js文档 [mangle](http://lisperator.net/uglifyjs/mangle) 部分
     * ``output``：输出控制，参看uglify-js文档 [codegen](http://lisperator.net/uglifyjs/codegen) 部分
-    * ``compress``：优化选项，参看uglify-js文档 [compress](http://lisperator.net/uglifyjs/compress) 部分
+    * ``compress``：优化参数，参看uglify-js文档 [compress](http://lisperator.net/uglifyjs/compress) 部分
 * 用法：
     ```javascript
     //配置字符串全部转换为ascii字符
@@ -512,18 +514,100 @@ fis.config.init({
 
 ### settings.optimizer.clean-css
 
-* 解释：clean-css压缩工具配置。
+* 项目：https://github.com/fis-dev/fis-optimizer-clean-css
+* 解释：clean-css压缩器配置。fis-optimizer-clean-css 插件调用 [clean-css](https://github.com/GoalSmashers/clean-css) 的压缩接口进行压缩，fis负责把 ``settings.optimizer.clean-css`` 配置节点的数据传递给压缩器，因此，这里的配置完全等价于clean-css的运行配置。
 * 值类型：``Object``
 * 默认值：无
-* 选项：
+* 选项：参看clean-css的 [文档](https://github.com/GoalSmashers/clean-css#how-to-use-clean-css-programmatically)
 * 用法：
     ```javascript
-    //TODO
+    //配置压缩css时保留换行
+    fis.config.set('settings.optimizer.clean-css.keepBreaks', true);
+    ```
+    
+    或者
+    ```javascript
+    //配置压缩css时保留换行
+    fis.config.merge({
+        settings : {
+            optimizer : {
+                'clean-css' : {
+                    keepBreaks : true
+                }
+            }
+        }
+    });
     ```
 
 ### settings.optimizer.png-compressor
 
+* 项目：https://github.com/fis-dev/fis-optimizer-png-compressor
+* 解释：png图片压缩器运行配置。fis团队将 ``pngquant`` 和 ``pngcrush`` 两个优秀的png图片压缩工具移植为nodejs的原生扩展（[node-pngcrush](https://github.com/xiangshouding/node-pngcrush)与[node-pngquant-native](https://github.com/xiangshouding/node-pngquant-native)），相比同类型工具采用进程调用的方式更高性能，压缩速度更快。
+* 值类型：``Object``
+* 默认值：无
+* 选项：
+    * ``type``：选择压缩器类型，默认是 'pngcrush'，可选值为 'pngquant'，pngquant会将所有 ``png24`` 的图片压缩为 ``png8``，压缩率极高，但alpha通道信息会有损失。
+* 用法：
+    ```javascript
+    //使用pngquant进行压缩，png图片压缩后均为png8
+    fis.config.set('settings.optimizer.png-compressor.type', 'quant');
+    ```
+    
+    或者
+    ```javascript
+    //使用pngquant进行压缩，png图片压缩后均为png8
+    fis.config.merge({
+        settings : {
+            optimizer : {
+                'png-compressor' : {
+                    type : 'quant'
+                }
+            }
+        }
+    });
+    ```
+
 ### settings.spriter.csssprites
+
+* 项目：https://github.com/fis-dev/fis-spriter-csssprites
+* 解释：csssprite处理运行配置，以css文件为单位，对其引用的png、gif、jpg、jpeg等图片进行csssprite合并处理。[@zhangyuanwei](https://github.com/zhangyuanwei) 同学将常用图片处理库的c++版本移植为nodejs的原生扩展，得到npm包 [node-images](https://npmjs.org/package/node-images)，fis团队在此基础上进行包装，开发出了这款十分易用的csssprite插件。
+* 值类型：``Object``
+* 默认值：
+    ```javascript
+    {
+        margin       : 3,
+        layout       : 'linear',
+        width_limit  : 10240,
+        height_limit : 10240
+    }
+    ```
+
+* 选项：
+    * ``margin``：图之间的边距，单位像素。
+    * ``layout``：布局算法，默认是 'linear'，图片垂直布局，水平方向无需 ``遮盖处理`` 。可选项还有 ``matrix``，图片矩阵布局，面积最小化，但需要提供额外的dom控制水平方向图片的遮盖处理
+* 注意：使用csssprite需要满足以下条件
+    1. 使用release命令时，添加 ``-p`` 或者 ``--pack`` 参数。由于csssprite处理需要消耗一定的计算资源，并且开发过程中并不需要时刻做图片合并，因此fis将其定义为打包处理流程，启动csssprite处理需要指定--pack参数。
+    1. 只有 [打包的css文件](https://github.com/fis-dev/fis/wiki/%E9%85%8D%E7%BD%AEAPI#pack) 或者 [roadmap.path](https://github.com/fis-dev/fis/wiki/%E9%85%8D%E7%BD%AEAPI#roadmappath) 中 ``useSprite`` 属性标记为 ``true`` 的文件才会进行csssprite处理，因此请合理安排要进行csssprite处理的文件，尽量对合并后的文件做处理。
+    1. 在css中引用图片时，只要加上 ``?__sprite`` 这个query标记就可以使用csssprite了。详情请参考fis-spriter-csssprites插件的 [使用文档](https://github.com/fis-dev/fis-spriter-csssprites#%E4%BD%BF%E7%94%A8)。
+* 用法：
+    ```javascript
+    //使用矩阵布局
+    fis.config.set('settings.spriter.csssprites.layout', 'matrix');
+    ```
+    
+    或者
+    ```javascript
+    //使用矩阵布局
+    fis.config.merge({
+        settings : {
+            spriter : {
+                csssprites : {
+                    layout : 'matrix'
+                }
+            }
+        }
+    });
+    ```
 
 ## 目录规范与域名配置
 
