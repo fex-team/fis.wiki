@@ -821,16 +821,16 @@ fis.config.init({
             //也可以是一个数组
             remote2 : [
                 {
-                    //将static目录发布到/home/fis/www/webroot下
-                    //文件路径为/home/fis/www/webroot/static/xxxx
+                    //将static目录上传到/home/fis/www/webroot下
+                    //上传文件路径为/home/fis/www/webroot/static/xxxx
                     receiver : 'http://www.example.com/path/to/receiver.php',
                     from : '/static',
                     to : '/home/fis/www/webroot'
                 },
                 {
                     //将template目录内的文件（不包括template一级）
-                    //发布到/home/fis/www/tpl下
-                    //文件路径为/home/fis/www/tpl/xxxx
+                    //上传到/home/fis/www/tpl下
+                    //上传文件路径为/home/fis/www/tpl/xxxx
                     receiver : 'http://www.example.com/path/to/receiver.php',
                     from : '/template',
                     to : '/home/fis/www/tpl',
