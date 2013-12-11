@@ -817,11 +817,30 @@ fis.config.init({
                 //from参数省略，表示从发布后的根目录开始上传
                 //发布到当前项目的上一级的output目录中
                 to : '../output'
-            }
+            },
+            //也可以是一个数组
+            remote2 : [
+                {
+                    //将static目录发布到/home/fis/www/webroot下
+                    //文件路径为/home/fis/www/webroot/static/xxxx
+                    receiver : 'http://www.example.com/path/to/receiver.php',
+                    from : '/static',
+                    to : '/home/fis/www/webroot'
+                },
+                {
+                    //将template目录内的文件（不包括template一级）
+                    //发布到/home/fis/www/tpl下
+                    //文件路径为/home/fis/www/tpl/xxxx
+                    receiver : 'http://www.example.com/path/to/receiver.php',
+                    from : '/template',
+                    to : '/home/fis/www/tpl',
+                    subOnly : true
+                }
+            ]
         }
     });
     ```
-* 小贴士：--dest参数支持使用逗号（,）分割多个发布配置，比如上面的例子，我们可以使用fis release --dest **remote,local** 命令在一次编译中同时发布多个目标。
+* 小贴士：--dest参数支持使用逗号（,）分割多个发布配置，比如上面的例子，我们可以使用fis release --dest **remote,local,remote2** 命令在一次编译中同时发布多个目标。
 
 ## 打包配置
 
