@@ -632,6 +632,13 @@ fis.config.init({
     * ``useDomain``：指定文件引用处是否添加域名。
     * ``useCache``：指定文件编译过程中是否创建缓存，默认值是 ``true``。
     * ``useMap``：指定fis在打包阶段是否将文件加入到map.json中索引。默认只有isJsLike、isCssLike、isMod的文件会加入表中
+    * ``useParser``：指定文件是否经过parser插件处理。默认为true，值为 ``false`` 时才会关闭。
+    * ``usePreprocessor``：指定文件是否经过preprocessor插件处理。默认为true，值为 ``false`` 时才会关闭。
+    * ``useStandard``：指定文件是否经过内置的三种语言标准化流程处理。默认为true，值为 ``false`` 时才会关闭。
+    * ``usePostprocessor``：指定文件是否经过postprocessor插件处理。默认为true，值为 ``false`` 时才会关闭。
+    * ``useLint``：指定文件是否经过lint插件处理。默认为true，值为 ``false`` 时才会关闭。
+    * ``useTest``：指定文件是否经过test插件处理。默认为true，值为 ``false`` 时才会关闭。
+    * ``useOptimizer``：指定文件是否经过optimizer插件处理
     * ``useSprite``：指定文件是否进行csssprite处理。默认是 ``false``，即不对单个文件进行csssprite操作的，而只对合并后的文件进行。fis release中使用 ``--pack`` 参数即可触发csssprite操作。
     * ``isMod``：标记文件为组件化文件。被标记成组件化的文件会入map.json表。并且会对js文件进行组件化包装。
     * ``extras``：在map.json中的附加数据，用于扩展map.json表的功能。
