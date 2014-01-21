@@ -33,7 +33,19 @@
     <script type="text/javascript">console.log('inline file');</script>
     ```
 
-* 源码：
+* 源码（推荐使用）：
+    ```html
+    <link rel="import" href="demo.html?__inline">
+    ```
+    
+    编译后
+
+    ```html
+    <!-- this is the content of demo.html -->
+    <h1>demo.html content</h1>
+    ```
+
+* 源码（功能同&lt;link ref="import" href="xxx?__inline"&gt;语法，此语法为旧语法，``不推荐使用``。）：
     ```html
     <!--inline[demo.html]-->
     ```
