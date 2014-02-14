@@ -186,6 +186,7 @@ fis.config.init({
 * 默认值：无
 * 说明：fis对文件进行编译时，首先进入的是parser阶段，该阶段的定义是： **将非标准语言编译成标准的html、js、css语言**。例如我们可以利用这个阶段的处理把coffee、前端模板文件编译成js，less、sass、compass编译成css。在该阶段配置的插件，实际调用的是 **fis-parser-xxx**，这是fis [parser插件命名规范](https://github.com/fis-dev/fis/wiki/插件扩展点列表#parser) 所约束的。parser插件通常不会内置，如需要相关插件，可以使用npm安装，具体说明请参考文档 [插件调用机制](https://github.com/fis-dev/fis/wiki/插件调用机制)。由于parser的主要职责是统一标准语言，因此它经常会和 **roadmap.ext** 配置配合使用，用于标记某个后缀的文件在parser阶段之后当做某种标准语言进行处理。
 * 用法：
+
     ```javascript
     //fis-conf.js
     fis.config.merge({
@@ -644,6 +645,7 @@ fis.config.init({
     * ``extras``：在map.json中的附加数据，用于扩展map.json表的功能。
     * ``requires``：默认依赖的资源id表，类型为Array。
 * 用法：
+
     ```javascript
     fis.config.merge({
         roadmap : {
@@ -710,6 +712,7 @@ fis.config.init({
 * 默认值：无
 * 说明：fis允许在前端开发中使用less、coffee、utc等非标准语言，并能利用插件将它们编译成标准的js、css语言。这个过程是由modules.parser配置的插件处理的。编译之后，less会变成css文件，那么，后续对于css的处理应该同样可以适用于less的生成文件，因此，这个时候需要通过配置告诉fis，less文件会编译为css文件，并在后续的处理过程中当做css文件对待。
 * 用法：
+
     ```javascript
     //fis-conf.js
     fis.config.merge({
@@ -847,6 +850,7 @@ fis.config.init({
         }
     });
     ```
+
 * 小贴士：--dest参数支持使用逗号（,）分割多个发布配置，比如上面的例子，我们可以使用fis release --dest **remote,local,remote2** 命令在一次编译中同时发布多个目标。
 
 ## 打包配置
@@ -870,6 +874,7 @@ fis.config.init({
         }
     });
     ```
+
 * 输出结果：使用命令 fis release **--pack** --md5 --dest ./output 编译项目，然后到output目录下查看产出的map.json内容得到：
     ```json
     {
