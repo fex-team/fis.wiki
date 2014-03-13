@@ -39,5 +39,5 @@
     * 编译后：
 
         ```javascript
-        var img = "body \n{    color: red;\n}";
+        var css = "body \n{    color: red;\n}";
         ```
