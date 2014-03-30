@@ -149,6 +149,7 @@
     1. 模板引擎加载并渲染 tpl_path 所指向的模板文件，即 /template/A.tpl，并输出它的html内容
     1. 查看 A/A.tpl 资源的 **deps** 属性，发现它依赖资源 **A/A.css**
     1. 在表中查找id为 A/A.css 的资源，取得它的资源路径为 _/static/css/A_7defa41.css_，存入 **uris数组** 中，并在 **has表** 里标记已加载 A/A.css 资源，我们得到：
+
         ```javascript
         uris = [
             '/static/css/A_7defa41.css'
@@ -157,7 +158,9 @@
             'A/A.css' : true
         };
         ```
+
 1. 执行 load_widget('B')，步骤与上述步骤3相同，我们得到：
+
     ```javascript
     uris = [
         '/static/css/A_7defa41.css',
@@ -168,7 +171,9 @@
         'B/B.css' : true
     };
     ```
+
 1. 执行 load_widget('C')，步骤与上述步骤3相同，我们得到：
+
     ```javascript
     uris = [
         '/static/css/A_7defa41.css',
@@ -181,17 +186,19 @@
         'C/C.css' : true
     };
     ```
+
 1. 在要输出的html前面，我们读取 **uris数组** 的数据，生成静态资源外链，我们得到最终的html结果：
-```html
-<html>
-    <link href="/static/css/A_7defa41.css">
-    <link href="/static/css/B_33c5143.css">
-    <link href="/static/css/C_ba59c31.css">
-    <div>html of A</div>
-    <div>html of B</div>
-    <div>html of C</div>
-</html>
-```
+
+    ```html
+    <html>
+        <link href="/static/css/A_7defa41.css">
+        <link href="/static/css/B_33c5143.css">
+        <link href="/static/css/C_ba59c31.css">
+        <div>html of A</div>
+        <div>html of B</div>
+        <div>html of C</div>
+    </html>
+    ```
 
 看到了么！！！，我们不但可以让资源按需加载，还能全部映射到正确的md5戳哦，这全依赖fis的表生成技术！那么，基于这项技术，我们是如何处理打包的呢：
 
@@ -263,6 +270,7 @@ fis.config.merge({
     1. 在表中查找id为 A/A.css 的资源，我们发现该资源有 **pkg属性**，表明它被 **备份** 在了一个打包文件中。
     1. 我们使用它的pkg属性值 **p0** 作为key，在pkg表里读取信息，取的这个包的资源路径为 _/static/pkg/aio_0cb4a19.css_ 存入 **uris数组** 中
     1. 将p0包的 **has** 属性所声明的资源加入到 **has表** 里我们得到：
+
         ```javascript
         uris = [
             '/static/pkg/aio_0cb4a19.css'
@@ -273,6 +281,7 @@ fis.config.merge({
             'C/C.css' : true
         };
         ```
+
 1. 执行 ``load_widget('B')``，步骤与上述步骤3相同，但当我们要加载B/B.tpl的资源B/B.css时，发现它已经被has表标记为 **已收集**，因此跳过资源收集过程
 1. 执行 ``load_widget('C')``，结果与步骤4相同
 1. 在要输出的html前面，我们读取 **uris数组** 的数据，生成静态资源外链，我们得到最终的html结果：
