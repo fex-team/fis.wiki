@@ -20,7 +20,7 @@
 
 值得注意的是， **资源定位结果可以被fis的配置文件控制**，比如添加配置，调整文件发布路径：
 
-![资源定位工作原理](http://fis.baidu.com/static/docs/img/uri_0f02e83.png)
+![资源定位工作原理](https://raw.githubusercontent.com/fouber/fis-wiki-img/master/uri.png)
 
 ```javascript
 fis.config.merge({
