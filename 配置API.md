@@ -551,7 +551,7 @@ fis.config.init({
 * 用法：
     ```javascript
     //使用pngquant进行压缩，png图片压缩后均为png8
-    fis.config.set('settings.optimizer.png-compressor.type', 'quant');
+    fis.config.set('settings.optimizer.png-compressor.type', 'pngquant');
     ```
     
     或者
@@ -561,7 +561,7 @@ fis.config.init({
         settings : {
             optimizer : {
                 'png-compressor' : {
-                    type : 'quant'
+                    type : 'pngquant'
                 }
             }
         }
