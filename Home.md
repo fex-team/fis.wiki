@@ -18,9 +18,9 @@
 ## 三种语言能力
 
 * [关于三种语言能力](https://github.com/fis-dev/fis/wiki/三种语言能力)
-* 在html中：[定位资源](https://github.com/fis-dev/fis/wiki/在html中定位资源)、[嵌入资源](https://github.com/fis-dev/fis/wiki/在html中嵌入资源)、[声明依赖](https://github.com/fis-dev/fis/wiki/在html中声明依赖)
-* 在js中：[定位资源](https://github.com/fis-dev/fis/wiki/在js中定位资源)、[嵌入资源](https://github.com/fis-dev/fis/wiki/在js中嵌入资源)、[声明依赖](https://github.com/fis-dev/fis/wiki/在js中声明依赖)
-* 在css中：[定位资源](https://github.com/fis-dev/fis/wiki/在css中定位资源)、[嵌入资源](https://github.com/fis-dev/fis/wiki/在css中嵌入资源)、[声明依赖](https://github.com/fis-dev/fis/wiki/在css中声明依赖)
+* [定位资源](https://github.com/fis-dev/fis/wiki/定位资源)
+* [嵌入资源](https://github.com/fis-dev/fis/wiki/嵌入资源)
+* [声明依赖](https://github.com/fis-dev/fis/wiki/声明依赖)
 
 ## 插件系统
 
