@@ -6,16 +6,14 @@
 
 欢迎访问[FIS官网](http://fis.baidu.com)获取最新的文档与教程
 
-## 快速上手
+## 快速入门
 
-* [安装](https://github.com/fis-dev/fis/wiki/快速上手) [![NPM version](https://badge.fury.io/js/fis.png)](http://badge.fury.io/js/fis)
-    * npm install **-g** fis
-* 三条命令，满足你的所有开发需求：
-    * [fis install &lt;name&gt;](https://github.com/fis-dev/fis/wiki/快速上手#wiki-fis-install-name)
-    * [fis release &#91;options&#93;](https://github.com/fis-dev/fis/wiki/快速上手#wiki-fis-release-options)
-    * [fis server &lt;command&gt; &#91;options&#93;](https://github.com/fis-dev/fis/wiki/快速上手#wiki-fis-server-command-options)
+* [基本使用](https://github.com/fex-team/fis/wiki/快速入门)
+* [资源压缩](https://github.com/fex-team/fis/wiki/快速入门#资源压缩)
+* [资源合并](https://github.com/fex-team/fis/wiki/快速入门#资源合并)
+* [辅助开发](https://github.com/fex-team/fis/wiki/辅助开发)
 
-## 三种语言能力
+## 语言能力
 
 * [关于三种语言能力](https://github.com/fis-dev/fis/wiki/三种语言能力)
 * [定位资源](https://github.com/fis-dev/fis/wiki/定位资源)
