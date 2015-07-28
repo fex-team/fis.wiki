@@ -44,6 +44,8 @@ fis.config.init({
 });
 ```
 
+> **请不要在配置文件中调用 `fis.config.init`** 接口来设置，这个只是系统初始化配置时使用的。
+
 ### project.charset
 
 * 解释：指定项目编译后产出文件的编码。
